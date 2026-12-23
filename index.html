@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Propuestas de tesina · TUP · UTN Pacheco</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23ffe900'/%3E%3Cpath d='M3 3h7v7H3zm10 0h8v7h-8zM3 14h18v7H3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="config.js"></script>
+  <script defer src="datos.js"></script>
+  <script defer src="web.js"></script>
+</head>
+<body id="inicio">
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="#inicio" aria-label="UTN Pacheco, volver al inicio">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 1h8v8H1zM12 1h9v9h-9zm2.3 2.3v4.4h4.4V3.3zM1 13h20v8H1z"/></svg>
+        UTN Pacheco
+      </a>
+      <nav aria-label="Ir a un bloque de propuestas"></nav>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <div class="cabecera">
+      <h1>Propuestas de tesina</h1>
+      <button type="button" id="votar" disabled aria-haspopup="dialog" aria-controls="votacion">
+        <span class="estado" aria-hidden="true"></span>
+        Votar <span id="aviso">No disponible</span>
+      </button>
+    </div>
+    <noscript>Activá JavaScript para ver las propuestas.</noscript>
+    <section id="activas" aria-label="Propuestas activas"></section>
+    <details>
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v4H2zM4 8v12h16V8M10 12h4"/></svg>
+        Propuestas descartadas
+        <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div id="archivo"></div>
+    </details>
+  </main>
+
+  <dialog id="votacion" aria-labelledby="titulo-voto">
+    <header>
+      <h2 id="titulo-voto">Votar propuestas</h2>
+      <form method="dialog">
+        <button type="submit" aria-label="Cerrar votación" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </form>
+    </header>
+    <form id="formulario">
+      <div class="nombre">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" required maxlength="120" autocomplete="name" placeholder="Escribí tu nombre">
+      </div>
+      <div class="consigna">
+        <strong id="cinco">Elegí 5 propuestas</strong>
+        <output id="contador" aria-live="polite">0 / 5</output>
+      </div>
+      <div id="opciones" role="group" aria-labelledby="cinco"></div>
+      <div class="envio">
+        <p>Solo el equipo organizador verá tu nombre y tus elecciones.</p>
+        <p id="error" role="alert"></p>
+        <button id="enviar" disabled>Enviar voto →</button>
+      </div>
+    </form>
+    <section id="exito" hidden tabindex="-1">
+      <h2>¡Voto registrado!</h2>
+      <p>Guardamos tus 5 elecciones. Gracias por participar.</p>
+      <button type="button" id="volver">Volver a las propuestas</button>
+    </section>
+  </dialog>
+
+  <template id="tarjeta">
+    <article>
+      <div class="franja">
+        <span aria-hidden="true" class="ventana"></span>
+        <span class="numero"></span>
+      </div>
+      <div class="medio">
+        <img alt="" width="1536" height="864">
+        <button type="button" class="reproducir" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg>
+        </button>
+        <span class="pendiente" hidden>Video pendiente</span>
+        <dialog class="demo">
+          <header>
+            <strong></strong>
+            <form method="dialog">
+              <button type="submit" aria-label="Cerrar video" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+              </button>
+            </form>
+          </header>
+          <video controls playsinline preload="metadata"></video>
+        </dialog>
+      </div>
+      <div class="contenido">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></h2>
+        <p class="descripcion"></p>
+        <div class="ejemplo">
+          <h3>Ejemplo</h3>
+          <p></p>
+        </div>
+        <button type="button" class="ver-video" aria-haspopup="dialog">
+          <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0v16l14-8Z" fill="currentColor" stroke="none"/></svg>
+          Ver video <span class="duracion"></span>
+        </button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
