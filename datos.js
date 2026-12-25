@@ -14,7 +14,7 @@ const propuestas = [
     "titulo": "Protección de datos para pruebas de software",
     "descripcion": "Una herramienta para preparar copias de bases de datos con información ficticia en lugar de datos sensibles de clientes reales, conservando las relaciones necesarias para las pruebas del sistema.",
     "ejemplo": "Una empresa quiere probar una nueva función de su tienda online. Genera una copia que sustituye los datos personales y mantiene vinculadas las compras y los productos.",
-    "estado": "activa",
+    "estado": "descartada",
     "video": "assets/videos/idea-02.mp4",
     "portada": "assets/posters/idea-02.webp"
   },
@@ -50,7 +50,7 @@ const propuestas = [
     "titulo": "Plataforma para partidos de pádel",
     "descripcion": "Una plataforma que conecta jugadores amateurs según su nivel y disponibilidad. Permite crear encuentros con fecha, hora, cancha y costo, validar asistencia, valorar jugadores y registrar resultados.",
     "ejemplo": "Un jugador sin grupo fijo busca un partido de su nivel, se suma al encuentro y posteriormente registra el resultado.",
-    "estado": "activa",
+    "estado": "descartada",
     "video": "assets/videos/idea-06.mp4",
     "portada": "assets/posters/idea-06.webp"
   },
@@ -59,7 +59,7 @@ const propuestas = [
     "titulo": "Torei",
     "descripcion": "Una herramienta para compartir archivos y textos entre dispositivos mediante salas temporales, sin necesidad de crear una cuenta.",
     "ejemplo": "Dos personas se unen a la misma sala y comparten documentos desde sus respectivos dispositivos.",
-    "estado": "activa",
+    "estado": "descartada",
     "video": "assets/videos/idea-07.mp4",
     "portada": "assets/posters/idea-07.webp"
   },
@@ -68,7 +68,7 @@ const propuestas = [
     "titulo": "Sonda",
     "descripcion": "Una herramienta para recibir notificaciones cuando cambia un contenido seleccionado de un sitio web compatible.",
     "ejemplo": "Una persona configura un aviso sobre el precio de un producto y recibe una notificación cuando se detecta una disminución.",
-    "estado": "activa",
+    "estado": "descartada",
     "video": "assets/videos/idea-08.mp4",
     "portada": "assets/posters/idea-08.webp"
   },

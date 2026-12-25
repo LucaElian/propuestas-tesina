@@ -22,7 +22,7 @@ const simbolos = {
 };
 
 function pausarVideos(excepto) {
-  for (const video of activas.querySelectorAll('video')) {
+  for (const video of document.querySelectorAll('video')) {
     if (video !== excepto && !video.paused) video.pause();
   }
 }
@@ -98,10 +98,12 @@ function configurarMedio(tarjeta, propuesta) {
   video.src = propuesta.video;
 }
 
+const numeroOriginal = p => Number(p.id.slice(-2));
+
 function crearAcceso(p, indice) {
   if (indice % 3 !== 0) return;
   const enlace = document.createElement('a');
-  enlace.href = '#propuesta-' + (indice + 1);
+  enlace.href = '#propuesta-' + numeroOriginal(p);
   const orden = document.createElement('span');
   orden.setAttribute('aria-hidden', 'true');
   orden.textContent = 1 + indice / 3;
@@ -115,7 +117,7 @@ function crearAcceso(p, indice) {
 function renderizar(p) {
   const tarjeta = plantilla.content.firstElementChild.cloneNode(true);
   const indice = activas.childElementCount;
-  tarjeta.id = p.estado === 'activa' ? 'propuesta-' + (indice + 1) : 'archivo-' + (archivo.childElementCount + 1);
+  tarjeta.id = p.estado === 'activa' ? 'propuesta-' + numeroOriginal(p) : 'archivo-' + (archivo.childElementCount + 1);
   const titulo = tarjeta.querySelector('h2');
   titulo.querySelector('span').textContent = p.titulo;
   titulo.id = 'titulo-' + p.id;
@@ -132,14 +134,18 @@ function renderizar(p) {
   tarjeta.querySelector('.ejemplo p').textContent = p.ejemplo;
 
   if (p.estado === 'activa') {
-    tarjeta.querySelector('.numero').textContent = 'Propuesta ' + String(indice + 1).padStart(2, '0');
+    tarjeta.querySelector('.numero').textContent = 'Propuesta ' + String(numeroOriginal(p)).padStart(2, '0');
     crearAcceso(p, indice);
     configurarMedio(tarjeta, p);
     activas.append(tarjeta);
   } else if (p.estado === 'descartada') {
     tarjeta.querySelector('.numero').remove();
-    tarjeta.querySelector('.medio').remove();
-    tarjeta.querySelector('.ver-video').remove();
+    if (p.video) {
+      configurarMedio(tarjeta, p);
+    } else {
+      tarjeta.querySelector('.medio').remove();
+      tarjeta.querySelector('.ver-video').remove();
+    }
     archivo.append(tarjeta);
   }
 }
@@ -157,13 +163,13 @@ function configurarVotacion() {
   let enviando = false;
 
   // El número de la propuesta en el catálogo identifica el voto.
-  const casillas = propuestas.filter(p => p.estado === 'activa').map((p, i) => {
+  const casillas = propuestas.filter(p => p.estado === 'activa').map(p => {
     const fila = document.createElement('label');
     const numero = document.createElement('b');
-    numero.textContent = String(i + 1).padStart(2, '0');
+    numero.textContent = String(numeroOriginal(p)).padStart(2, '0');
     const casilla = document.createElement('input');
     casilla.type = 'checkbox';
-    casilla.value = i + 1;
+    casilla.value = numeroOriginal(p);
     fila.append(numero, p.titulo, casilla);
     opciones.append(fila);
     return casilla;
@@ -175,10 +181,10 @@ function configurarVotacion() {
 
   function actualizar() {
     const n = seleccion().length;
-    contador.value = n + ' / 5';
+    contador.value = n + ' / 3';
     nombre.readOnly = enviando;
-    for (const c of casillas) c.disabled = enviando || (!c.checked && n >= 5);
-    enviar.disabled = enviando || n !== 5 || !nombre.value.trim();
+    for (const c of casillas) c.disabled = enviando || (!c.checked && n >= 3);
+    enviar.disabled = enviando || n !== 3 || !nombre.value.trim();
     enviar.textContent = enviando ? 'Enviando…' : 'Enviar voto →';
   }
 
@@ -186,12 +192,12 @@ function configurarVotacion() {
   form.addEventListener('submit', async evento => {
     evento.preventDefault();
     const voto = {nombre: nombre.value.trim(), propuestas: seleccion()};
-    if (enviando || !voto.nombre || voto.propuestas.length !== 5) return;
+    if (enviando || !voto.nombre || voto.propuestas.length !== 3) return;
     enviando = true;
     error.textContent = '';
     actualizar();
     try {
-      const respuesta = await fetch(SUPABASE_URL + '/rest/v1/votos_tesina', {
+      const respuesta = await fetch(SUPABASE_URL + '/rest/v1/votos_tesina_ronda2', {
         method: 'POST',
         headers: {apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
         body: JSON.stringify(voto),

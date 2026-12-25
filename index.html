@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light">
   <title>Propuestas de tesina · TUP · UTN Pacheco</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23ffe900'/%3E%3Cpath d='M3 3h7v7H3zm10 0h8v7h-8zM3 14h18v7H3z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?r=2">
   <script defer src="config.js"></script>
-  <script defer src="datos.js"></script>
-  <script defer src="web.js"></script>
+  <script defer src="datos.js?r=2"></script>
+  <script defer src="web.js?r=2"></script>
 </head>
 <body id="inicio">
   <header class="barra">
@@ -27,7 +27,7 @@
       <h1>Propuestas de tesina</h1>
       <button type="button" id="votar" disabled aria-haspopup="dialog" aria-controls="votacion">
         <span class="estado" aria-hidden="true"></span>
-        Votar <span id="aviso">No disponible</span>
+        Votar · Ronda 2 <span id="aviso">No disponible</span>
       </button>
     </div>
     <noscript>Activá JavaScript para ver las propuestas.</noscript>
@@ -44,7 +44,7 @@
 
   <dialog id="votacion" aria-labelledby="titulo-voto">
     <header>
-      <h2 id="titulo-voto">Votar propuestas</h2>
+      <h2 id="titulo-voto">Votación · Ronda 2</h2>
       <form method="dialog">
         <button type="submit" aria-label="Cerrar votación" autofocus>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
@@ -57,10 +57,10 @@
         <input id="nombre" required maxlength="120" autocomplete="name" placeholder="Escribí tu nombre">
       </div>
       <div class="consigna">
-        <strong id="cinco">Elegí 5 propuestas</strong>
-        <output id="contador" aria-live="polite">0 / 5</output>
+        <strong id="consigna-voto">Elegí 3 propuestas</strong>
+        <output id="contador" aria-live="polite">0 / 3</output>
       </div>
-      <div id="opciones" role="group" aria-labelledby="cinco"></div>
+      <div id="opciones" role="group" aria-labelledby="consigna-voto"></div>
       <div class="envio">
         <p>Solo el equipo organizador verá tu nombre y tus elecciones.</p>
         <p id="error" role="alert"></p>
@@ -69,7 +69,7 @@
     </form>
     <section id="exito" hidden tabindex="-1">
       <h2>¡Voto registrado!</h2>
-      <p>Guardamos tus 5 elecciones. Gracias por participar.</p>
+      <p>Guardamos tus 3 elecciones. Gracias por participar.</p>
       <button type="button" id="volver">Volver a las propuestas</button>
     </section>
   </dialog>
