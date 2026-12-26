@@ -137,6 +137,7 @@ function renderizar(p) {
     tarjeta.querySelector('.numero').textContent = 'Propuesta ' + String(numeroOriginal(p)).padStart(2, '0');
     crearAcceso(p, indice);
     configurarMedio(tarjeta, p);
+    if (typeof analisis !== 'undefined') agregarFoda(tarjeta, p);
     activas.append(tarjeta);
   } else if (p.estado === 'descartada') {
     tarjeta.querySelector('.numero').remove();
@@ -235,6 +236,72 @@ function configurarVotacion() {
     dialogo.showModal();
   });
 }
+
+
+const categorias = ['Fortaleza', 'Oportunidad', 'Debilidad', 'Amenaza'];
+
+function elemento(tipo, texto, clase) {
+  const nodo = document.createElement(tipo);
+  if (texto) nodo.textContent = texto;
+  if (clase) nodo.className = clase;
+  return nodo;
+}
+
+function listaFoda(puntos) {
+  const lista = elemento('ul');
+  for (const punto of puntos) lista.append(elemento('li', punto));
+  return lista;
+}
+
+function agregarFoda(tarjeta, propuesta) {
+  const datos = analisis[propuesta.id];
+  if (!datos) return;
+  const resumen = elemento('section', '', 'foda');
+  resumen.append(elemento('h3', 'Análisis FODA'));
+  const detalle = elemento('dialog', '', 'foda-completo');
+  detalle.id = 'foda-' + propuesta.id;
+  const barra = elemento('header');
+  const titulo = elemento('strong', 'FODA · ' + propuesta.titulo);
+  titulo.id = detalle.id + '-titulo';
+  detalle.setAttribute('aria-labelledby', titulo.id);
+  const cerrar = elemento('button', '×');
+  cerrar.type = 'button';
+  cerrar.setAttribute('aria-label', 'Cerrar FODA');
+  cerrar.onclick = () => detalle.close();
+  barra.append(titulo, cerrar);
+  const cuerpo = elemento('div', '', 'foda-cuerpo');
+  cuerpo.tabIndex = 0;
+  const matriz = elemento('div', '', 'foda-matriz');
+  categorias.forEach((categoria, i) => {
+    const linea = elemento('p');
+    linea.append(elemento('b', categoria), ' ' + datos.resumen[i]);
+    resumen.append(linea);
+    const bloque = elemento('section');
+    bloque.append(elemento('h3', categoria + (i === 1 || i === 2 ? 'es' : 's')), listaFoda(datos.listas[i]));
+    matriz.append(bloque);
+  });
+  const alcance = elemento('section', '', 'foda-alcance');
+  alcance.append(elemento('h3', 'Alcance inicial'), elemento('p', datos.alcance),
+    elemento('h3', 'Incluye'), listaFoda(datos.incluye),
+    elemento('h3', 'Fuera del alcance inicial'), elemento('p', datos.fuera));
+  cuerpo.append(matriz, alcance);
+  detalle.append(barra, cuerpo);
+  const abrir = elemento('button', 'Ver FODA completo', 'ver-foda');
+  abrir.type = 'button';
+  abrir.setAttribute('aria-haspopup', 'dialog');
+  abrir.setAttribute('aria-controls', detalle.id);
+  abrir.onclick = () => {
+    pausarVideos();
+    detalle.showModal();
+    cuerpo.scrollTop = 0;
+  };
+  detalle.onclick = evento => {
+    if (evento.target === detalle) detalle.close();
+  };
+  resumen.append(abrir, detalle);
+  tarjeta.querySelector('.ver-video').before(resumen);
+}
+
 
 propuestas.forEach(renderizar);
 configurarVotacion();
